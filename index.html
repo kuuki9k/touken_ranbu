@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1a0a2e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="刀剣管理">
+  <title>刀剣乱舞 管理帳</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ヘッダー（常時表示） -->
+  <header class="header">
+    <h1 class="header-title" id="headerTitle">⚔ 刀剣管理帳</h1>
+    <span class="header-count" id="totalCount">0振</span>
+  </header>
+
+  <!-- ===== 刀剣タブ コンテンツ ===== -->
+  <div id="swordContent">
+
+    <div class="stats-bar" id="statsBar"></div>
+
+    <nav class="type-filter" aria-label="刀種フィルター">
+      <button class="filter-btn active" data-type="all">全て</button>
+      <button class="filter-btn" data-type="短刀">短刀</button>
+      <button class="filter-btn" data-type="脇差">脇差</button>
+      <button class="filter-btn" data-type="打刀">打刀</button>
+      <button class="filter-btn" data-type="太刀">太刀</button>
+      <button class="filter-btn" data-type="大太刀">大太刀</button>
+      <button class="filter-btn" data-type="薙刀">薙刀</button>
+      <button class="filter-btn" data-type="槍">槍</button>
+    </nav>
+
+    <div class="search-sort">
+      <div class="search-wrap">
+        <input type="search" id="searchInput" placeholder="名前で検索..." autocomplete="off">
+      </div>
+      <div class="sort-wrap">
+        <select id="sortSelect" aria-label="ソート">
+          <option value="name">名前順</option>
+          <option value="shugyo">修行候補順</option>
+          <option value="level-desc">Lv高順</option>
+          <option value="level-asc">Lv低順</option>
+          <option value="added">追加順</option>
+        </select>
+      </div>
+      <label class="unowned-toggle">
+        <input type="checkbox" id="showUnowned">
+        <span>未入手も</span>
+      </label>
+      <span class="result-count" id="resultCount"></span>
+    </div>
+
+    <main class="sword-list" id="swordList"></main>
+
+    <div class="empty-state" id="emptyState" style="display:none" aria-live="polite">
+      <div class="empty-icon">⚔</div>
+      <p>刀剣男士がいません</p>
+      <p class="empty-sub">＋ボタンから追加しましょう</p>
+    </div>
+
+  </div><!-- /#swordContent -->
+
+  <!-- ===== 回想タブ コンテンツ ===== -->
+  <div id="kaisoContent" style="display:none">
+
+    <div class="content-toolbar">
+      <div class="toolbar-filters">
+        <button class="kaiso-filter-btn active" data-filter="all">全て</button>
+        <button class="kaiso-filter-btn" data-filter="uncollected">未回収</button>
+        <button class="kaiso-filter-btn" data-filter="collected">回収済み</button>
+      </div>
+      <span class="toolbar-progress" id="kaisoProgress"></span>
+    </div>
+
+    <div class="kaiso-list" id="kaisoList"></div>
+
+    <div class="empty-state" id="kaisoEmpty" style="display:none" aria-live="polite">
+      <div class="empty-icon">💭</div>
+      <p>回想がありません</p>
+      <p class="empty-sub">＋ボタンから追加しましょう</p>
+    </div>
+
+  </div><!-- /#kaisoContent -->
+
+  <!-- ===== 任務タブ コンテンツ ===== -->
+  <div id="missionContent" style="display:none">
+
+    <div class="content-toolbar">
+      <div class="toolbar-filters">
+        <button class="toolbar-filter-btn active" data-filter="all">全て</button>
+        <button class="toolbar-filter-btn" data-filter="incomplete">未達成</button>
+        <button class="toolbar-filter-btn" data-filter="completed">達成済み</button>
+      </div>
+      <span class="toolbar-progress" id="missionProgress"></span>
+    </div>
+
+    <div class="item-list" id="missionList"></div>
+
+    <div class="empty-state" id="missionEmpty" style="display:none" aria-live="polite">
+      <div class="empty-icon">🗒</div>
+      <p>任務がありません</p>
+      <p class="empty-sub">＋ボタンから追加しましょう</p>
+    </div>
+
+  </div><!-- /#missionContent -->
+
+  <!-- ===== 修行タブ コンテンツ ===== -->
+  <div id="shugyoContent" style="display:none">
+
+    <div class="shugyo-header-bar" id="shugyoHeaderBar"></div>
+
+    <div class="item-list" id="shugyoList"></div>
+
+    <div class="empty-state" id="shugyoEmpty" style="display:none" aria-live="polite">
+      <div class="empty-icon">⛩</div>
+      <p>修行中の刀剣はいません</p>
+      <p class="empty-sub">＋ボタンから追加しましょう</p>
+    </div>
+
+  </div><!-- /#shugyoContent -->
+
+  <!-- ===== 散歩タブ コンテンツ ===== -->
+  <div id="sanpoContent" style="display:none">
+    <div class="sanpo-wrap">
+      <p class="sanpo-date" id="sanpoDate"></p>
+      <p class="sanpo-label">今日の御散歩ピン</p>
+      <div class="sanpo-count" id="sanpoCount">0</div>
+      <div class="sanpo-btn-row">
+        <button class="sanpo-decr-btn" id="sanpoDecrBtn" aria-label="ピンを1本取り消す">－１</button>
+        <button class="sanpo-incr-btn" id="sanpoIncrBtn" aria-label="ピンを1本追加">＋１</button>
+      </div>
+      <button class="sanpo-reset-btn" id="sanpoResetBtn">リセット</button>
+      <p class="sanpo-note">日付が変わると自動でリセット</p>
+    </div>
+  </div><!-- /#sanpoContent -->
+
+  <!-- FAB -->
+  <button class="fab" id="addBtn" aria-label="追加">＋</button>
+
+  <!-- タブバー -->
+  <nav class="tab-bar" aria-label="メインナビゲーション">
+    <button class="tab-btn active" data-tab="swords">
+      <span class="tab-icon">⚔</span>
+      <span class="tab-label">刀剣</span>
+    </button>
+    <button class="tab-btn" data-tab="kaiso">
+      <span class="tab-icon">💭</span>
+      <span class="tab-label">回想</span>
+    </button>
+    <button class="tab-btn" data-tab="missions">
+      <span class="tab-icon">🗒</span>
+      <span class="tab-label">任務</span>
+    </button>
+    <button class="tab-btn" data-tab="shugyo">
+      <span class="tab-icon">⛩</span>
+      <span class="tab-label">修行</span>
+    </button>
+    <button class="tab-btn" data-tab="sanpo">
+      <span class="tab-icon">🐾</span>
+      <span class="tab-label">散歩</span>
+    </button>
+  </nav>
+
+  <!-- ===== 刀剣 編集・追加モーダル ===== -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h2 id="modalTitle">刀剣を追加</h2>
+        <button class="modal-close" id="modalClose" aria-label="閉じる">✕</button>
+      </div>
+
+      <form id="swordForm" novalidate>
+
+        <div class="form-group">
+          <label class="form-label" for="inputName">刀剣名</label>
+          <input type="text" id="inputName" class="form-input"
+            list="swordNames" placeholder="例: 加州清光" autocomplete="off" required>
+          <datalist id="swordNames"></datalist>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">刀種</label>
+          <div class="type-buttons">
+            <button type="button" class="type-btn" data-value="短刀">短刀</button>
+            <button type="button" class="type-btn" data-value="脇差">脇差</button>
+            <button type="button" class="type-btn" data-value="打刀">打刀</button>
+            <button type="button" class="type-btn" data-value="太刀">太刀</button>
+            <button type="button" class="type-btn" data-value="大太刀">大太刀</button>
+            <button type="button" class="type-btn" data-value="薙刀">薙刀</button>
+            <button type="button" class="type-btn" data-value="槍">槍</button>
+          </div>
+          <input type="hidden" id="inputType">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">所持状態</label>
+          <div class="owned-buttons">
+            <button type="button" class="owned-btn is-selected" data-value="true">所持</button>
+            <button type="button" class="owned-btn" data-value="false">未入手</button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="inputLevel">レベル</label>
+            <input type="number" id="inputLevel" class="form-input" min="1" max="99" value="1">
+            <span class="field-ts" id="levelTs"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inputExp">累積経験値</label>
+            <input type="number" id="inputExp" class="form-input" min="0" value="0">
+            <span class="field-ts" id="expTs"></span>
+          </div>
+        </div>
+
+        <div class="form-group ranbu-group">
+          <label class="form-label" for="inputRanbu">乱舞レベル</label>
+          <input type="number" id="inputRanbu" class="form-input" min="1" max="11" value="1">
+        </div>
+
+        <div class="form-checks">
+          <label class="check-label">
+            <input type="checkbox" id="inputKiwame">
+            <span class="check-box"></span>
+            極
+          </label>
+          <label class="check-label">
+            <input type="checkbox" id="inputShugyo">
+            <span class="check-box check-shugyo"></span>
+            修行候補
+          </label>
+          <label class="check-label">
+            <input type="checkbox" id="inputFavorite">
+            <span class="check-box"></span>
+            ⭐
+          </label>
+        </div>
+
+        <details class="tachie-details" id="tachieDetails">
+          <summary class="tachie-summary">
+            立ち絵回収<span class="tachie-total" id="tachieTotal"></span>
+          </summary>
+          <div class="tachie-body">
+            <div class="tachie-row">
+              <span class="tachie-label">初</span>
+              <div class="tachie-btns" id="tachieInitial"></div>
+            </div>
+            <div class="tachie-row">
+              <span class="tachie-label">極</span>
+              <div class="tachie-btns" id="tachieKiwame"></div>
+            </div>
+          </div>
+        </details>
+
+        <div class="form-group" style="margin-top:14px">
+          <label class="form-label" for="inputNote">メモ</label>
+          <textarea id="inputNote" class="form-input" rows="2" placeholder="装備・進捗など自由記入"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-delete" id="deleteBtn" style="display:none">削除</button>
+          <button type="submit" class="btn-save">保存</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== 回想 編集・追加モーダル ===== -->
+  <div class="modal-overlay" id="kaisoModalOverlay" role="dialog" aria-modal="true" aria-labelledby="kaisoModalTitle">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h2 id="kaisoModalTitle">回想を追加</h2>
+        <button class="modal-close" id="kaisoModalClose" aria-label="閉じる">✕</button>
+      </div>
+
+      <form id="kaisoForm" novalidate>
+
+        <!-- 番号 -->
+        <div class="form-group">
+          <label class="form-label" for="kaisoNumber">番号</label>
+          <input type="text" id="kaisoNumber" class="form-input" placeholder="例: 1　/ 特別1">
+        </div>
+
+        <!-- 必要な刀剣男士 -->
+        <div class="form-group">
+          <label class="form-label">必要な刀剣男士</label>
+          <div class="sword-tags" id="kaisoSwordTags"></div>
+          <div class="sword-tag-input-row">
+            <input type="text" id="kaisoSwordInput" class="form-input"
+              list="swordNames" placeholder="刀剣名を入力..." autocomplete="off">
+            <button type="button" id="kaisoSwordAdd" class="btn-add-tag">追加</button>
+          </div>
+        </div>
+
+        <!-- 戦場の条件 -->
+        <div class="form-group">
+          <label class="form-label" for="kaisoBattlefield">戦場の条件</label>
+          <input type="text" id="kaisoBattlefield" class="form-input"
+            placeholder="例: 江戸城潜入調査 2-3">
+        </div>
+
+        <!-- その他の条件 -->
+        <div class="form-group">
+          <label class="form-label" for="kaisoOther">その他の条件</label>
+          <input type="text" id="kaisoOther" class="form-input"
+            placeholder="例: 加州清光Lv10以上">
+        </div>
+
+        <!-- 回収済み -->
+        <div class="form-checks">
+          <label class="check-label">
+            <input type="checkbox" id="kaisoCollected">
+            <span class="check-box"></span>
+            回収済み
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-delete" id="kaisoDeleteBtn" style="display:none">削除</button>
+          <button type="submit" class="btn-save">保存</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== 任務 編集・追加モーダル ===== -->
+  <div class="modal-overlay" id="missionModalOverlay" role="dialog" aria-modal="true" aria-labelledby="missionModalTitle">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h2 id="missionModalTitle">任務を追加</h2>
+        <button class="modal-close" id="missionModalClose" aria-label="閉じる">✕</button>
+      </div>
+
+      <form id="missionForm" novalidate>
+
+        <div class="form-group">
+          <label class="form-label" for="missionName">任務名 *</label>
+          <input type="text" id="missionName" class="form-input" placeholder="例: 刀装を作ろう！" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="missionConditions">条件・内容メモ</label>
+          <textarea id="missionConditions" class="form-input" rows="3"
+            placeholder="例: 刀装を5個作成する"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="missionRewards">報酬メモ</label>
+          <textarea id="missionRewards" class="form-input" rows="2"
+            placeholder="例: 木炭200・小判10枚"></textarea>
+        </div>
+
+        <div class="form-checks">
+          <label class="check-label">
+            <input type="checkbox" id="missionCompleted">
+            <span class="check-box check-ok"></span>
+            達成済み
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-delete" id="missionDeleteBtn" style="display:none">削除</button>
+          <button type="submit" class="btn-save">保存</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== 修行 編集・追加モーダル ===== -->
+  <div class="modal-overlay" id="shugyoModalOverlay" role="dialog" aria-modal="true" aria-labelledby="shugyoModalTitle">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h2 id="shugyoModalTitle">修行を追加</h2>
+        <button class="modal-close" id="shugyoModalClose" aria-label="閉じる">✕</button>
+      </div>
+
+      <form id="shugyoForm" novalidate>
+
+        <div class="form-group">
+          <label class="form-label" for="shugyoSwordName">刀剣名 *</label>
+          <input type="text" id="shugyoSwordName" class="form-input"
+            list="swordNames" placeholder="例: 加州清光" autocomplete="off" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="shugyoDeparture">出発日時 *</label>
+            <input type="datetime-local" id="shugyoDeparture" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="shugyoReturn">帰還予定日時 *</label>
+            <input type="datetime-local" id="shugyoReturn" class="form-input" required>
+          </div>
+        </div>
+
+        <!-- 手紙 -->
+        <div class="form-group">
+          <label class="form-label">手紙</label>
+          <div class="form-checks">
+            <label class="check-label">
+              <input type="checkbox" id="shugyoLetter0">
+              <span class="check-box check-letter"></span>
+              一通目
+            </label>
+            <label class="check-label">
+              <input type="checkbox" id="shugyoLetter1">
+              <span class="check-box check-letter"></span>
+              二通目
+            </label>
+            <label class="check-label">
+              <input type="checkbox" id="shugyoLetter2">
+              <span class="check-box check-letter"></span>
+              三通目
+            </label>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-delete btn-return" id="shugyoDeleteBtn" style="display:none">帰還（削除）</button>
+          <button type="submit" class="btn-save">保存</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

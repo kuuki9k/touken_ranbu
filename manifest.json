@@ -1,0 +1,18 @@
+{
+  "name": "刀剣乱舞 管理帳",
+  "short_name": "刀剣管理",
+  "description": "刀剣乱舞のゲーム進行状況管理アプリ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f2ee",
+  "theme_color": "#c8973a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

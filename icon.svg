@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="20" fill="#1a0a2e"/>
+  <!-- 刃 -->
+  <polygon points="50,8 54,52 50,57 46,52" fill="#c8c8e0"/>
+  <!-- 鍔 -->
+  <rect x="37" y="53" width="26" height="7" rx="3" fill="#c8973a"/>
+  <!-- 柄 -->
+  <rect x="47" y="60" width="6" height="22" rx="2" fill="#7a3a1a"/>
+  <!-- 柄巻き -->
+  <line x1="47" y1="65" x2="53" y2="65" stroke="#c8973a" stroke-width="1.5"/>
+  <line x1="47" y1="70" x2="53" y2="70" stroke="#c8973a" stroke-width="1.5"/>
+  <line x1="47" y1="75" x2="53" y2="75" stroke="#c8973a" stroke-width="1.5"/>
+  <!-- 鍋底 -->
+  <circle cx="50" cy="85" r="5" fill="#c8973a"/>
+</svg>
