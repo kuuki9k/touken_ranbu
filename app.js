@@ -948,7 +948,6 @@ let editingId     = null;
 let selectedType  = '';
 let selectedOwned = true;
 let selectedStage = '初';
-let editingTachie = { initial: emptyTachie(), kiwame: emptyTachie() };
 
 // 回想用
 let kaisoFilter     = 'all';
@@ -1142,38 +1141,6 @@ function renderSwords() {
 
 // ===== 刀剣: 立ち絵ボタン =====
 
-function buildTachieButtons() {
-  ['Initial', 'Kiwame'].forEach(Group => {
-    const container = document.getElementById('tachie' + Group);
-    container.innerHTML = TACHIE_KEYS.map(k =>
-      `<button type="button" class="tachie-btn" data-group="${Group.toLowerCase()}" data-key="${k}">${k}</button>`
-    ).join('');
-    container.querySelectorAll('.tachie-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        editingTachie[btn.dataset.group][btn.dataset.key] = !editingTachie[btn.dataset.group][btn.dataset.key];
-        btn.classList.toggle('is-collected', editingTachie[btn.dataset.group][btn.dataset.key]);
-        updateTachieCount();
-      });
-    });
-  });
-}
-
-function syncTachieButtons() {
-  ['initial', 'kiwame'].forEach(g => {
-    const Group = g === 'initial' ? 'Initial' : 'Kiwame';
-    document.querySelectorAll(`#tachie${Group} .tachie-btn`).forEach(btn => {
-      btn.classList.toggle('is-collected', editingTachie[g][btn.dataset.key] === true);
-    });
-  });
-  updateTachieCount();
-}
-
-function updateTachieCount() {
-  const ic = tachieCount(editingTachie.initial);
-  const kc = tachieCount(editingTachie.kiwame);
-  const el = document.getElementById('tachieTotal');
-  if (el) el.textContent = ` ${ic + kc}/${TACHIE_TOTAL * 2}`;
-}
 
 function syncOwnedButtons() {
   document.querySelectorAll('.owned-btn').forEach(btn => {
@@ -1193,19 +1160,15 @@ function openAdd() {
   selectedType = '';
   selectedOwned = true;
   selectedStage = '初';
-  editingTachie = { initial: emptyTachie(), kiwame: emptyTachie() };
   document.getElementById('modalTitle').textContent = '刀剣を追加';
   document.getElementById('swordForm').reset();
   document.getElementById('inputLevel').value = 1;
-  document.getElementById('inputExp').value   = 0;
   document.getElementById('levelTs').textContent = '';
-  document.getElementById('expTs').textContent   = '';
   document.getElementById('inputRanbu').value         = 1;
   document.getElementById('deleteBtn').style.display = 'none';
   syncTypeButtons();
   syncOwnedButtons();
   syncStageButtons();
-  syncTachieButtons();
   showSwordModal();
 }
 
@@ -1215,17 +1178,11 @@ function openEdit(id) {
   editingId     = id;
   selectedType  = s.type;
   selectedOwned = s.owned !== false;
-  editingTachie = {
-    initial: { ...emptyTachie(), ...(s.tachie?.initial || {}) },
-    kiwame:  { ...emptyTachie(), ...(s.tachie?.kiwame  || {}) },
-  };
   document.getElementById('modalTitle').textContent   = '刀剣を編集';
   document.getElementById('inputName').value          = s.name;
   document.getElementById('inputType').value          = s.type;
   document.getElementById('inputLevel').value         = s.level || 1;
-  document.getElementById('inputExp').value           = s.exp   || 0;
   document.getElementById('levelTs').textContent      = formatTs(s.levelUpdatedAt) ? `更新: ${formatTs(s.levelUpdatedAt)}` : '';
-  document.getElementById('expTs').textContent        = formatTs(s.expUpdatedAt)   ? `更新: ${formatTs(s.expUpdatedAt)}`   : '';
   document.getElementById('inputRanbu').value          = s.ranbuLevel      || 1;
   selectedStage = s.kiwame ? '極' : '初';
   document.getElementById('inputShugyo').checked      = s.shugyoCandidate || false;
@@ -1235,7 +1192,6 @@ function openEdit(id) {
   syncTypeButtons();
   syncOwnedButtons();
   syncStageButtons();
-  syncTachieButtons();
   showSwordModal();
 }
 
@@ -1264,17 +1220,14 @@ function onSwordSubmit(e) {
   if (!type) { alert('刀種を選択してください'); return; }
 
   const newLevel = parseInt(document.getElementById('inputLevel').value) || 1;
-  const newExp   = parseInt(document.getElementById('inputExp').value)   || 0;
 
-  let levelUpdatedAt, expUpdatedAt, instance;
+  let levelUpdatedAt, instance;
   if (editingId) {
     const orig = swords.find(s => s.id === editingId);
     levelUpdatedAt = newLevel !== (orig.level || 1) ? Date.now() : (orig.levelUpdatedAt || null);
-    expUpdatedAt   = newExp   !== (orig.exp   || 0) ? Date.now() : (orig.expUpdatedAt   || null);
     instance = orig.instance || 1;
   } else {
     levelUpdatedAt = Date.now();
-    expUpdatedAt   = Date.now();
     instance = swords.filter(s => s.name === name).length + 1;
   }
 
@@ -1282,15 +1235,10 @@ function onSwordSubmit(e) {
     name, type, instance,
     owned: selectedOwned,
     level: newLevel, levelUpdatedAt,
-    exp:   newExp,   expUpdatedAt,
     ranbuLevel:      parseInt(document.getElementById('inputRanbu').value) || 1,
     kiwame:          selectedStage === '極',
     shugyoCandidate: document.getElementById('inputShugyo').checked,
     favorite:        document.getElementById('inputFavorite').checked,
-    tachie: {
-      initial: { ...editingTachie.initial },
-      kiwame:  { ...editingTachie.kiwame  },
-    },
     note: document.getElementById('inputNote').value.trim(),
   };
 
@@ -1879,9 +1827,6 @@ function init() {
     opt.value = n;
     dl.appendChild(opt);
   });
-
-  // 立ち絵ボタンを構築
-  buildTachieButtons();
 
   // ---- タブ切り替え ----
   document.querySelectorAll('.tab-btn').forEach(btn => {
