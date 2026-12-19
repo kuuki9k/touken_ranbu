@@ -1064,6 +1064,10 @@ function getFiltered() {
         if (a.shugyoCandidate && !b.shugyoCandidate) return -1;
         if (!a.shugyoCandidate && b.shugyoCandidate) return 1;
         return (b.level || 1) - (a.level || 1);
+      case 'favorite':
+        if (a.favorite && !b.favorite) return -1;
+        if (!a.favorite && b.favorite) return 1;
+        return (b.level || 1) - (a.level || 1);
       case 'level-desc': return (b.level || 1) - (a.level || 1);
       case 'level-asc':  return (a.level || 1) - (b.level || 1);
       case 'added':      return (b.addedAt || 0) - (a.addedAt || 0);
