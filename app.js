@@ -1145,15 +1145,31 @@ function renderTachieTab() {
   const wrap = document.getElementById('tachieTableWrap');
   if (!wrap) return;
 
-  let html = '<table class="tachie-tbl"><thead><tr><th class="tachie-corner"></th>';
-  for (const s of TACHIE_SWORDS) {
-    html += `<th class="tachie-col-h"><div class="tachie-name-wrap">${esc(s.key)}</div></th>`;
+  // ヘッダー行: 刀剣名コーナー + 立ち絵種別 5列
+  let html = '<table class="tachie-tbl"><thead><tr><th class="tachie-corner">刀剣男士</th>';
+  for (const art of OVERVIEW_ART_TYPES) {
+    html += `<th class="tachie-col-h">${esc(art)}</th>`;
   }
   html += '</tr></thead><tbody>';
 
-  for (const art of OVERVIEW_ART_TYPES) {
-    html += `<tr><th class="tachie-row-h">${esc(art)}</th>`;
-    for (const s of TACHIE_SWORDS) {
+  // データ行: 各刀剣 1行 × 5チェックボックス
+  for (const s of TACHIE_SWORDS) {
+    let baseName, stageHtml = '';
+    if (!s.stage) {
+      baseName = s.key;
+    } else if (s.stage === '初') {
+      baseName = s.key;
+      stageHtml = `<span class="tachie-stage">初</span>`;
+    } else if (s.stage === '極') {
+      baseName = s.key.slice(0, -1);
+      stageHtml = `<span class="tachie-stage is-kiwame">極</span>`;
+    } else {
+      baseName = s.key.slice(0, -2); // 特一・特二・特三 (2文字)
+      stageHtml = `<span class="tachie-stage">${esc(s.stage)}</span>`;
+    }
+
+    html += `<tr><th class="tachie-row-h">${esc(baseName)}${stageHtml}</th>`;
+    for (const art of OVERVIEW_ART_TYPES) {
       const checked = tachieMap[s.key]?.[art] ? ' checked' : '';
       html += `<td class="tachie-cell"><input type="checkbox" class="tachie-cb" data-key="${esc(s.key)}" data-art="${esc(art)}"${checked}></td>`;
     }
