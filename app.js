@@ -783,7 +783,7 @@ function renderKaiso() {
         </div>` : ''}
         ${k.otherConditions ? `
         <div class="kaiso-info">
-          <span class="kaiso-info-label">条件</span>${esc(k.otherConditions)}
+          <span class="kaiso-info-label">タイトル</span>${esc(k.otherConditions)}
         </div>` : ''}
       </div>
       <button class="kaiso-check-btn${k.collected ? ' is-collected' : ''}"
