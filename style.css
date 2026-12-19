@@ -12,6 +12,7 @@
   --radius: 12px;
   --radius-sm: 8px;
   --tab-h: 58px;
+  --header-h: 52px;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1041,9 +1042,12 @@ details[open] .tachie-summary::before { transform: rotate(90deg); }
 }
 
 /* ===== 立ち絵タブ ===== */
+/* 固定高さのスクロールコンテナ → sticky top/left が確実に動作する */
 .tachie-scroll {
-  overflow-x: auto;
+  overflow: auto;
   -webkit-overflow-scrolling: touch;
+  height: calc(100vh - var(--header-h) - var(--tab-h));
+  height: calc(100dvh - var(--header-h) - var(--tab-h));
 }
 
 .tachie-tbl {
@@ -1054,7 +1058,7 @@ details[open] .tachie-summary::before { transform: rotate(90deg); }
 /* 左上コーナーセル（刀剣男士ラベル） */
 .tachie-corner {
   position: sticky;
-  top: 46px; /* アプリヘッダーの高さ分オフセット */
+  top: 0;
   left: 0;
   z-index: 4;
   background: var(--surface);
@@ -1073,7 +1077,7 @@ details[open] .tachie-summary::before { transform: rotate(90deg); }
 /* 立ち絵種別ヘッダー列 */
 .tachie-col-h {
   position: sticky;
-  top: 46px;
+  top: 0;
   z-index: 3;
   background: var(--surface);
   font-size: 11px;
