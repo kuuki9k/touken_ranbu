@@ -5,25 +5,42 @@
 const TACHIE_KEYS = ['通常', '戦闘', '負傷', '真剣必殺', '内番', '軽装', '祝装'];
 const TACHIE_TOTAL = TACHIE_KEYS.length;
 
-const PRESET_NAMES = [
-  '厚藤四郎', '秋田藤四郎', '信濃藤四郎', '前田藤四郎', '包丁藤四郎',
-  '後藤藤四郎', '平野藤四郎', '乱藤四郎', '五虎退', '薬研藤四郎',
-  '不動行光', '愛染国俊', '小夜左文字', '毛利藤四郎', '博多藤四郎', '日向正宗',
-  '小狐丸', '太鼓鐘貞宗', '浦島虎徹', '地蔵行平', '鯰尾藤四郎', '骨喰藤四郎',
-  '物吉貞宗', 'にっかり青江',
-  '加州清光', '陸奥守吉行', '大和守安定', '蜂須賀虎徹', '長曽禰虎徹',
-  '堀川国広', '和泉守兼定', '山姥切国広', '歌仙兼定', '肥前忠弘',
-  '明石国行', '桑名江', '豊前江', '源清麿', '山姥切長義', '鳴狐', '村雲江',
-  '石切丸', '燭台切光忠', '大倶利伽羅', '小竜景光', '山鳥毛',
-  '長船光忠', '長船景光', '鶴丸国永', '一期一振', '三日月宗近', '鶯丸',
-  '謙信景光', '宗三左文字', '江雪左文字', '小烏丸', 'へし切長谷部',
-  '千子村正', '江', '太閤左文字',
-  '蛍丸', '太郎太刀', '次郎太刀',
-  '巴形薙刀', '千代金丸',
-  '日本号', '御手杵', '蜻蛉切', '泛塵',
+const SWORD_PRESETS = [
+  ['童子切安綱 剥落','太刀'],
+  ['三日月宗近','太刀'],['小狐丸','太刀'],['石切丸','大太刀'],['岩融','薙刀'],['今剣','短刀'],
+  ['大典太光世','太刀'],['ソハヤノツルキ','太刀'],['数珠丸恒次','太刀'],['にっかり青江','脇差'],
+  ['鬼丸国綱','太刀'],['鳴狐','打刀'],['一期一振','太刀'],['鯰尾藤四郎','脇差'],['骨喰藤四郎','脇差'],
+  ['平野藤四郎','短刀'],['厚藤四郎','短刀'],['後藤藤四郎','短刀'],['信濃藤四郎','短刀'],
+  ['前田藤四郎','短刀'],['秋田藤四郎','短刀'],['博多藤四郎','短刀'],['乱藤四郎','短刀'],
+  ['五虎退','短刀'],['薬研藤四郎','短刀'],['包丁藤四郎','短刀'],
+  ['大包平','太刀'],['鶯丸','太刀'],['明石国行','太刀'],['蛍丸','大太刀'],['愛染国俊','短刀'],
+  ['千子村正','打刀'],['蜻蛉切','槍'],['物吉貞宗','脇差'],['太鼓鐘貞宗','短刀'],['亀甲貞宗','打刀'],
+  ['燭台切光忠','太刀'],['大般若長光','太刀'],['小竜景光','太刀'],
+  ['江雪左文字','太刀'],['宗三左文字','打刀'],['小夜左文字','短刀'],
+  ['加州清光','打刀'],['大和守安定','打刀'],['歌仙兼定','打刀'],['和泉守兼定','打刀'],['陸奥守吉行','打刀'],
+  ['山姥切国広','打刀'],['山伏国広','太刀'],['堀川国広','脇差'],
+  ['蜂須賀虎徹','打刀'],['浦島虎徹','脇差'],['長曽祢虎徹','打刀'],
+  ['髭切','太刀'],['膝丸','太刀'],
+  ['大倶利伽羅','打刀'],['へし切長谷部','打刀'],['不動行光','短刀'],
+  ['獅子王','太刀'],['小烏丸','太刀'],['抜丸','太刀'],['同田貫正国','打刀'],['鶴丸国永','太刀'],
+  ['太郎太刀','大太刀'],['次郎太刀','大太刀'],['日本号','槍'],['御手杵','槍'],['巴形薙刀','薙刀'],
+  ['毛利藤四郎','短刀'],['篭手切江','脇差'],['謙信景光','短刀'],['小豆長光','太刀'],['日向正宗','短刀'],
+  ['静形薙刀','薙刀'],['南泉一文字','打刀'],['千代金丸','太刀'],['山姥切長義','打刀'],['豊前江','打刀'],
+  ['祢々切丸','大太刀'],['白山吉光','剣'],['南海太郎朝尊','打刀'],['肥前忠広','脇差'],['北谷菜切','短刀'],
+  ['桑名江','打刀'],['水心子正秀','打刀'],['源清麿','打刀'],['松井江','打刀'],
+  ['山鳥毛','太刀'],['古今伝授の太刀','太刀'],['地蔵行平','打刀'],['治金丸','脇差'],
+  ['日光一文字','太刀'],['太閤左文字','短刀'],['五月雨江','打刀'],['大千鳥十文字槍','槍'],
+  ['泛塵','脇差'],['一文字則宗','太刀'],['村雲江','打刀'],['姫鶴一文字','太刀'],['福島光忠','太刀'],
+  ['七星剣','剣'],['丙子椒林剣','剣'],['稲葉江','打刀'],['笹貫','太刀'],['人間無骨','槍'],
+  ['八丁念仏','太刀'],['石田正宗','打刀'],['実休光忠','太刀'],['京極正宗','短刀'],['孫六兼元','打刀'],
+  ['後家兼光','打刀'],['火車切','脇差'],['富田江','打刀'],['大慶直胤','打刀'],['九鬼正宗','短刀'],
+  ['雲生','太刀'],['道誉一文字','太刀'],['雲次','太刀'],['面影','太刀'],['古備前信房','太刀'],
+  ['倶利伽羅江','短刀'],['三郎国宗','太刀'],['安宅切','打刀'],['二筋樋貞宗','打刀'],['雲重','打刀'],
+  ['柏太刀','大太刀'],['波平行安','太刀'],['狐ヶ崎為次','太刀'],['桃太郎祐定','大太刀'],
+  ['朝倉藤四郎','短刀'],['八八王国吉','太刀'],['厳島の友成','太刀'],
 ];
 
-const TYPES = ['短刀', '脇差', '打刀', '太刀', '大太刀', '薙刀', '槍'];
+const TYPES = ['短刀', '脇差', '打刀', '太刀', '大太刀', '薙刀', '槍', '剣'];
 
 const TYPE_STYLE = {
   '短刀':  { color: '#c03070', bg: 'rgba(192,48,112,0.09)',  border: 'rgba(192,48,112,0.4)' },
@@ -33,6 +50,7 @@ const TYPE_STYLE = {
   '大太刀': { color: '#c87820', bg: 'rgba(200,120,32,0.09)', border: 'rgba(200,120,32,0.4)' },
   '薙刀':  { color: '#c05010', bg: 'rgba(192,80,16,0.09)',   border: 'rgba(192,80,16,0.4)'  },
   '槍':    { color: '#c82030', bg: 'rgba(200,32,48,0.09)',   border: 'rgba(200,32,48,0.4)'  },
+  '剣':    { color: '#5050a0', bg: 'rgba(80,80,160,0.09)',  border: 'rgba(80,80,160,0.4)'  },
 };
 
 // ===== 回想プリセット =====
@@ -896,6 +914,21 @@ function emptyTachie() {
   return t;
 }
 
+function ensureSwordPresets() {
+  const names = new Set(swords.map(s => s.name));
+  let changed = false;
+  for (const [name, type] of SWORD_PRESETS) {
+    if (!names.has(name)) {
+      swords.push({ id:uid(), name, type, instance:1, owned:false,
+        level:1, levelUpdatedAt:null, exp:0, expUpdatedAt:null,
+        ranbuLevel:1, kiwame:false, shugyoCandidate:false, favorite:false,
+        tachie:{ initial:emptyTachie(), kiwame:emptyTachie() }, note:'', addedAt:0 });
+      changed = true;
+    }
+  }
+  if (changed) saveSwords(swords);
+}
+
 // ===== 状態 =====
 
 let swords   = loadSwords();
@@ -910,10 +943,11 @@ let currentTab = 'swords';
 let filterType    = 'all';
 let searchQuery   = '';
 let sortKey       = 'level-desc';
-let showUnowned   = false;
+let showUnowned   = true;
 let editingId     = null;
 let selectedType  = '';
 let selectedOwned = true;
+let selectedStage = '初';
 let editingTachie = { initial: emptyTachie(), kiwame: emptyTachie() };
 
 // 回想用
@@ -1156,12 +1190,18 @@ function syncOwnedButtons() {
   });
 }
 
+function syncStageButtons() {
+  document.querySelectorAll('.stage-btn').forEach(btn =>
+    btn.classList.toggle('is-selected', btn.dataset.value === selectedStage));
+}
+
 // ===== 刀剣: モーダル =====
 
 function openAdd() {
   editingId = null;
   selectedType = '';
   selectedOwned = true;
+  selectedStage = '初';
   editingTachie = { initial: emptyTachie(), kiwame: emptyTachie() };
   document.getElementById('modalTitle').textContent = '刀剣を追加';
   document.getElementById('swordForm').reset();
@@ -1173,6 +1213,7 @@ function openAdd() {
   document.getElementById('deleteBtn').style.display = 'none';
   syncTypeButtons();
   syncOwnedButtons();
+  syncStageButtons();
   syncTachieButtons();
   showSwordModal();
 }
@@ -1195,13 +1236,14 @@ function openEdit(id) {
   document.getElementById('levelTs').textContent      = formatTs(s.levelUpdatedAt) ? `更新: ${formatTs(s.levelUpdatedAt)}` : '';
   document.getElementById('expTs').textContent        = formatTs(s.expUpdatedAt)   ? `更新: ${formatTs(s.expUpdatedAt)}`   : '';
   document.getElementById('inputRanbu').value          = s.ranbuLevel      || 1;
-  document.getElementById('inputKiwame').checked      = s.kiwame          || false;
+  selectedStage = s.kiwame ? '極' : '初';
   document.getElementById('inputShugyo').checked      = s.shugyoCandidate || false;
   document.getElementById('inputFavorite').checked    = s.favorite        || false;
   document.getElementById('inputNote').value          = s.note            || '';
   document.getElementById('deleteBtn').style.display  = 'block';
   syncTypeButtons();
   syncOwnedButtons();
+  syncStageButtons();
   syncTachieButtons();
   showSwordModal();
 }
@@ -1251,7 +1293,7 @@ function onSwordSubmit(e) {
     level: newLevel, levelUpdatedAt,
     exp:   newExp,   expUpdatedAt,
     ranbuLevel:      parseInt(document.getElementById('inputRanbu').value) || 1,
-    kiwame:          document.getElementById('inputKiwame').checked,
+    kiwame:          selectedStage === '極',
     shugyoCandidate: document.getElementById('inputShugyo').checked,
     favorite:        document.getElementById('inputFavorite').checked,
     tachie: {
@@ -1837,9 +1879,11 @@ function onMissionDelete() {
 // ===== 初期化 =====
 
 function init() {
+  ensureSwordPresets();
+
   // datalist（刀剣名：両モーダルで共有）
   const dl = document.getElementById('swordNames');
-  PRESET_NAMES.forEach(n => {
+  SWORD_PRESETS.forEach(([n]) => {
     const opt = document.createElement('option');
     opt.value = n;
     dl.appendChild(opt);
@@ -1900,6 +1944,12 @@ function init() {
       syncOwnedButtons();
     });
   });
+  document.getElementById('inputName').addEventListener('change', e => {
+    const preset = SWORD_PRESETS.find(([n]) => n === e.target.value.trim());
+    if (preset && !selectedType) { selectedType = preset[1]; syncTypeButtons(); }
+  });
+  document.querySelectorAll('.stage-btn').forEach(btn =>
+    btn.addEventListener('click', () => { selectedStage = btn.dataset.value; syncStageButtons(); }));
   document.getElementById('swordForm').addEventListener('submit', onSwordSubmit);
   document.getElementById('deleteBtn').addEventListener('click', onSwordDelete);
 

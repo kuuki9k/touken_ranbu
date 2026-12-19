@@ -34,6 +34,7 @@
       <button class="filter-btn" data-type="大太刀">大太刀</button>
       <button class="filter-btn" data-type="薙刀">薙刀</button>
       <button class="filter-btn" data-type="槍">槍</button>
+      <button class="filter-btn" data-type="剣">剣</button>
     </nav>
 
     <div class="search-sort">
@@ -52,7 +53,7 @@
         </select>
       </div>
       <label class="unowned-toggle">
-        <input type="checkbox" id="showUnowned">
+        <input type="checkbox" id="showUnowned" checked>
         <span>未入手も</span>
       </label>
       <span class="result-count" id="resultCount"></span>
@@ -191,6 +192,7 @@
             <button type="button" class="type-btn" data-value="大太刀">大太刀</button>
             <button type="button" class="type-btn" data-value="薙刀">薙刀</button>
             <button type="button" class="type-btn" data-value="槍">槍</button>
+            <button type="button" class="type-btn" data-value="剣">剣</button>
           </div>
           <input type="hidden" id="inputType">
         </div>
@@ -221,12 +223,15 @@
           <input type="number" id="inputRanbu" class="form-input" min="1" max="11" value="1">
         </div>
 
+        <div class="form-group">
+          <label class="form-label">段階</label>
+          <div class="stage-buttons">
+            <button type="button" class="stage-btn is-selected" data-value="初">初</button>
+            <button type="button" class="stage-btn" data-value="極">極</button>
+          </div>
+        </div>
+
         <div class="form-checks">
-          <label class="check-label">
-            <input type="checkbox" id="inputKiwame">
-            <span class="check-box"></span>
-            極
-          </label>
           <label class="check-label">
             <input type="checkbox" id="inputShugyo">
             <span class="check-box check-shugyo"></span>
