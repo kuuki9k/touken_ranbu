@@ -1741,9 +1741,10 @@ function renderMissions() {
   });
 
   const totalAll = MISSION_PRESETS.length;
-  const filtered = missionTagFilter === '全て'
+  const base = missionTagFilter === '全て'
     ? MISSION_PRESETS
     : MISSION_PRESETS.filter(([,, tag]) => tag === missionTagFilter);
+  const filtered = [...base].sort((a, b) => (!!missionDone[a[0]]) - (!!missionDone[b[0]]));
 
   let html = `<div class="mission-filter-wrap">`;
   html += `<button class="mission-tag-btn${missionTagFilter === '全て' ? ' active' : ''}" data-tag="全て">全て<span class="mission-tag-count">${totalDone}/${totalAll}</span></button>`;
