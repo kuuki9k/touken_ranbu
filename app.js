@@ -1112,11 +1112,7 @@ function renderSwords() {
   list.innerHTML = filtered.map(s => {
     const st      = TYPE_STYLE[s.type] || {};
     const owned   = s.owned !== false;
-    const iCount  = tachieCount(s.tachie?.initial);
-    const kCount  = tachieCount(s.tachie?.kiwame);
     const tsLevel = formatTs(s.levelUpdatedAt);
-    const tsExp   = formatTs(s.expUpdatedAt);
-    const showExp = s.exp > 0 || s.expUpdatedAt;
 
     return `
     <div class="sword-card${s.favorite ? ' is-favorite' : ''}${!owned ? ' is-unowned' : ''}${s.shugyoCandidate ? ' is-shugyo-card' : ''}"
@@ -1131,12 +1127,7 @@ function renderSwords() {
       </div>
       <div class="card-name">${esc(getDisplayName(s))}${!owned ? '<span class="unowned-tag">未入手</span>' : ''}</div>
       <div class="card-level">Lv.<strong>${s.level || 1}</strong>${tsLevel ? `<span class="ts">${tsLevel}</span>` : ''}</div>
-      ${showExp ? `<div class="card-exp">Exp <strong>${formatExp(s.exp)}</strong>${tsExp ? `<span class="ts">${tsExp}</span>` : ''}</div>` : ''}
       ${s.ranbuLevel != null ? `<div class="card-ranbu">乱舞 Lv.<strong>${s.ranbuLevel}</strong></div>` : ''}
-      <div class="card-tachie">
-        <span class="tachie-pill${iCount === TACHIE_TOTAL ? ' is-complete' : ''}">初 ${iCount}/${TACHIE_TOTAL}</span>
-        ${s.kiwame ? `<span class="tachie-pill${kCount === TACHIE_TOTAL ? ' is-complete' : ''}">極 ${kCount}/${TACHIE_TOTAL}</span>` : ''}
-      </div>
       ${s.note ? `<div class="card-note">${esc(s.note)}</div>` : ''}
     </div>`;
   }).join('');
