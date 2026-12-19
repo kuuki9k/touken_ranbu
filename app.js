@@ -95,7 +95,7 @@ let currentTab = 'swords';
 // 刀剣用
 let filterType    = 'all';
 let searchQuery   = '';
-let sortKey       = 'name';
+let sortKey       = 'level-desc';
 let showUnowned   = false;
 let editingId     = null;
 let selectedType  = '';
@@ -190,10 +190,18 @@ function getFiltered() {
     if (a.favorite && !b.favorite) return -1;
     if (!a.favorite && b.favorite) return 1;
     switch (sortKey) {
+      case 'kiwame':
+        if (a.kiwame && !b.kiwame) return -1;
+        if (!a.kiwame && b.kiwame) return 1;
+        return (b.level || 1) - (a.level || 1);
+      case 'initial':
+        if (!a.kiwame && b.kiwame) return -1;
+        if (a.kiwame && !b.kiwame) return 1;
+        return (b.level || 1) - (a.level || 1);
       case 'shugyo':
         if (a.shugyoCandidate && !b.shugyoCandidate) return -1;
         if (!a.shugyoCandidate && b.shugyoCandidate) return 1;
-        return a.name.localeCompare(b.name, 'ja');
+        return (b.level || 1) - (a.level || 1);
       case 'level-desc': return (b.level || 1) - (a.level || 1);
       case 'level-asc':  return (a.level || 1) - (b.level || 1);
       case 'added':      return (b.addedAt || 0) - (a.addedAt || 0);
