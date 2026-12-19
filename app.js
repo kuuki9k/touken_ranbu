@@ -243,6 +243,60 @@ const KAISO_PRESETS = [
   {n:'204',t:'陽だまりに鳥たち',              b:'',                                       s:['鶯丸','厳島の友成']},
 ];
 
+// ===== 立ち絵マスターデータ =====
+
+const OVERVIEW_ART_TYPES = ['負傷', '真剣必殺', '内番', '軽装', '祝装'];
+
+const _TACHIE_BASE = [
+  ['童子切安綱 剥落', false],
+  ['三日月宗近',true],['小狐丸',true],['石切丸',true],['岩融',true],['今剣',true],
+  ['大典太光世',true],['ソハヤノツルキ',true],['数珠丸恒次',true],['にっかり青江',true],
+  ['鬼丸国綱',true],['鳴狐',true],['一期一振',true],['鯰尾藤四郎',true],['骨喰藤四郎',true],
+  ['平野藤四郎',true],['厚藤四郎',true],['後藤藤四郎',true],['信濃藤四郎',true],
+  ['前田藤四郎',true],['秋田藤四郎',true],['博多藤四郎',true],['乱藤四郎',true],
+  ['五虎退',true],['薬研藤四郎',true],['包丁藤四郎',true],
+  ['大包平',true],['鶯丸',true],['明石国行',true],['蛍丸',true],['愛染国俊',true],
+  ['千子村正',true],['蜻蛉切',true],['物吉貞宗',true],['太鼓鐘貞宗',true],['亀甲貞宗',true],
+  ['燭台切光忠',true],['大般若長光',true],['小竜景光',true],
+  ['江雪左文字',true],['宗三左文字',true],['小夜左文字',true],
+  ['加州清光',true],['大和守安定',true],['歌仙兼定',true],['和泉守兼定',true],['陸奥守吉行',true],
+  ['山姥切国広',true],['山伏国広',true],['堀川国広',true],
+  ['蜂須賀虎徹',true],['浦島虎徹',true],['長曽祢虎徹',true],
+  ['髭切',true,'特一','特二','特三'],
+  ['膝丸',true,'特一','特二'],
+  ['大倶利伽羅',true],['へし切長谷部',true],['不動行光',true],
+  ['獅子王',true],['小烏丸',true],['抜丸',true],['同田貫正国',true],['鶴丸国永',true],
+  ['太郎太刀',true],['次郎太刀',true],['日本号',true],['御手杵',true],['巴形薙刀',true],
+  ['毛利藤四郎',true],['篭手切江',true],['謙信景光',true],['小豆長光',true],['日向正宗',true],
+  ['静形薙刀',true],['南泉一文字',true],['千代金丸',true],['山姥切長義',true],['豊前江',true],
+  ['祢々切丸',true],['白山吉光',true],['南海太郎朝尊',true],['肥前忠広',true],['北谷菜切',true],
+  ['桑名江',true],['水心子正秀',true],['源清麿',true],['松井江',true],
+  ['山鳥毛',true],['古今伝授の太刀',true],['地蔵行平',true],['治金丸',true],
+  ['日光一文字',true],['太閤左文字',true],['五月雨江',true],['大千鳥十文字槍',true],
+  ['泛塵',true],['一文字則宗',true],['村雲江',true],['姫鶴一文字',true],['福島光忠',true],
+  ['七星剣',true],['丙子椒林剣',true],['稲葉江',true],['笹貫',true],['人間無骨',true],
+  ['八丁念仏',true],['石田正宗',true],['実休光忠',true],['京極正宗',true],['孫六兼元',true],
+  ['後家兼光',true],['火車切',true],['富田江',true],['大慶直胤',true],['九鬼正宗',true],
+  ['雲生',true],['道誉一文字',true],['雲次',true],['面影',true],['古備前信房',true],
+  ['倶利伽羅江',true],['三郎国宗',true],['安宅切',true],['二筋樋貞宗',true],['雲重',true],
+  ['柏太刀',true],['波平行安',true],['狐ヶ崎為次',true],['桃太郎祐定',true],
+  ['朝倉藤四郎',true],['八八王国吉',true],['厳島の友成',true],
+];
+
+const TACHIE_SWORDS = (() => {
+  const r = [];
+  for (const [name, hasKiwame, ...extra] of _TACHIE_BASE) {
+    if (!hasKiwame && extra.length === 0) {
+      r.push({ key: name, stage: '' });
+    } else {
+      r.push({ key: name, stage: '初' });
+      for (const e of extra) r.push({ key: name + e, stage: e });
+      if (hasKiwame) r.push({ key: name + '極', stage: '極' });
+    }
+  }
+  return r;
+})();
+
 // ===== ストレージ =====
 
 function loadSwords() {
@@ -282,6 +336,12 @@ function loadSanpo() {
 }
 function saveSanpo(data) { localStorage.setItem('sanpo', JSON.stringify(data)); }
 
+function loadTachieMap() {
+  try { return JSON.parse(localStorage.getItem('tachieMap') || '{}'); }
+  catch { return {}; }
+}
+function saveTachieMap(data) { localStorage.setItem('tachieMap', JSON.stringify(data)); }
+
 function uid() {
   return Date.now().toString(36) + Math.random().toString(36).slice(2);
 }
@@ -297,7 +357,8 @@ let swords   = loadSwords();
 let kaiso    = loadKaiso();
 let missions = loadMissions();
 let shugyo   = loadShugyo();
-let sanpo    = loadSanpo();
+let sanpo      = loadSanpo();
+let tachieMap  = loadTachieMap();
 let currentTab = 'swords';
 
 // 刀剣用
@@ -356,7 +417,8 @@ function switchTab(tab) {
   document.getElementById('missionContent').style.display = tab === 'missions' ? '' : 'none';
   document.getElementById('shugyoContent').style.display  = tab === 'shugyo'   ? '' : 'none';
   document.getElementById('sanpoContent').style.display   = tab === 'sanpo'    ? '' : 'none';
-  document.getElementById('addBtn').style.display = tab === 'sanpo' ? 'none' : '';
+  document.getElementById('tachieContent').style.display  = tab === 'tachie'   ? '' : 'none';
+  document.getElementById('addBtn').style.display = (tab === 'sanpo' || tab === 'tachie') ? 'none' : '';
   if (tab === 'sanpo') renderSanpo();
   updateHeader();
 }
@@ -378,9 +440,15 @@ function updateHeader() {
   } else if (currentTab === 'shugyo') {
     title.textContent = '⛩ 修行管理';
     count.textContent = shugyo.length + '件 修行中';
-  } else {
+  } else if (currentTab === 'sanpo') {
     title.textContent = '🐾 散歩';
     count.textContent = sanpo.count + '本';
+  } else if (currentTab === 'tachie') {
+    title.textContent = '🖼 立ち絵管理';
+    const total = TACHIE_SWORDS.length * OVERVIEW_ART_TYPES.length;
+    const collected = Object.values(tachieMap).reduce(
+      (s, v) => s + Object.values(v).filter(Boolean).length, 0);
+    count.textContent = `${collected}/${total}`;
   }
 }
 
@@ -1064,6 +1132,31 @@ function resetSanpo() {
   updateHeader();
 }
 
+// ===== 立ち絵タブ =====
+
+function renderTachieTab() {
+  const wrap = document.getElementById('tachieTableWrap');
+  if (!wrap) return;
+
+  let html = '<table class="tachie-tbl"><thead><tr><th class="tachie-corner"></th>';
+  for (const s of TACHIE_SWORDS) {
+    html += `<th class="tachie-col-h"><div class="tachie-name-wrap">${esc(s.key)}</div></th>`;
+  }
+  html += '</tr></thead><tbody>';
+
+  for (const art of OVERVIEW_ART_TYPES) {
+    html += `<tr><th class="tachie-row-h">${esc(art)}</th>`;
+    for (const s of TACHIE_SWORDS) {
+      const checked = tachieMap[s.key]?.[art] ? ' checked' : '';
+      html += `<td class="tachie-cell"><input type="checkbox" class="tachie-cb" data-key="${esc(s.key)}" data-art="${esc(art)}"${checked}></td>`;
+    }
+    html += '</tr>';
+  }
+  html += '</tbody></table>';
+  wrap.innerHTML = html;
+  updateHeader();
+}
+
 // ===== 任務: フィルタリング・レンダリング =====
 
 function getFilteredMissions() {
@@ -1342,6 +1435,17 @@ function init() {
     if (confirm('今日のカウントをリセットしますか？')) resetSanpo();
   });
 
+  // ---- 立ち絵: チェックボックス（イベント委任） ----
+  document.getElementById('tachieTableWrap').addEventListener('change', e => {
+    const cb = e.target;
+    if (!cb.classList.contains('tachie-cb')) return;
+    const { key, art } = cb.dataset;
+    if (!tachieMap[key]) tachieMap[key] = {};
+    tachieMap[key][art] = cb.checked;
+    saveTachieMap(tachieMap);
+    updateHeader();
+  });
+
   // Service Worker
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -1368,6 +1472,7 @@ function init() {
   renderMissions();
   renderShugyo();
   renderSanpo();
+  renderTachieTab();
 }
 
 document.addEventListener('DOMContentLoaded', init);
