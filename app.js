@@ -412,12 +412,19 @@ function switchTab(tab) {
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.tab === tab);
   });
-  document.getElementById('swordContent').style.display   = tab === 'swords'   ? '' : 'none';
-  document.getElementById('kaisoContent').style.display   = tab === 'kaiso'    ? '' : 'none';
-  document.getElementById('missionContent').style.display = tab === 'missions' ? '' : 'none';
-  document.getElementById('shugyoContent').style.display  = tab === 'shugyo'   ? '' : 'none';
-  document.getElementById('sanpoContent').style.display   = tab === 'sanpo'    ? '' : 'none';
-  document.getElementById('tachieContent').style.display  = tab === 'tachie'   ? '' : 'none';
+
+  const panels = {
+    swords:   document.getElementById('swordContent'),
+    kaiso:    document.getElementById('kaisoContent'),
+    missions: document.getElementById('missionContent'),
+    shugyo:   document.getElementById('shugyoContent'),
+    sanpo:    document.getElementById('sanpoContent'),
+    tachie:   document.getElementById('tachieContent'),
+  };
+  Object.entries(panels).forEach(([key, el]) => {
+    if (el) el.style.display = key === tab ? '' : 'none';
+  });
+
   document.getElementById('addBtn').style.display = (tab === 'sanpo' || tab === 'tachie') ? 'none' : '';
   if (tab === 'sanpo') renderSanpo();
   updateHeader();
